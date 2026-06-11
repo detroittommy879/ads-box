@@ -1,0 +1,12 @@
+# Build artefacts
+node_modules/
+
+# Persisted server state (orders, admin token, etc.). Bind-mount this
+# from the host so the container can be recreated without losing
+# config.
+data/
+
+# Ad files. The repo seeds the directory with a handful of starter
+# ads, but the canonical source of truth is the host-mounted folder.
+# Uncomment to keep the directory but not track changes:
+# ads/*.md

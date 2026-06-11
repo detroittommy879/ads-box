@@ -1,0 +1,23 @@
+{
+  "name": "ads-box",
+  "version": "1.0.0",
+  "description": "Self-hosted ethical rotating-ad widget with admin UI and a preview store for selling ad space",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "build:manifest": "node scripts/build-manifest.mjs",
+    "check:manifest": "node scripts/build-manifest.mjs --check"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@iarna/toml": "^2.2.5",
+    "express": "^4.21.0",
+    "marked": "^14.1.3",
+    "sanitize-html": "^2.13.1"
+  },
+  "license": "MIT"
+}

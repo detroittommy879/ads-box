@@ -1,0 +1,182 @@
+/* ads-box embed widget styles — only used inside the Shadow DOM root,
+   so .adbox-* names don't collide with the host page. */
+
+:host {
+  --adbox-bg: #f8f8f8;
+  --adbox-text: #181818;
+  --adbox-border: #dddddd;
+  --adbox-link: #1d4ed8;
+  --adbox-radius: 12px;
+  --adbox-padding: 14px;
+  --adbox-font: system-ui, -apple-system, BlinkMacSystemFont, "Segee UI", "Segoe UI", sans-serif;
+  --adbox-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --adbox-label: #6b7280;
+  --adbox-accent: #2563eb;
+  --adbox-bg-soft: #fafafa;
+  --adbox-transition-ms: 700ms;
+
+  display: block;
+  width: 100%;
+  max-width: var(--adbox-max-width, 520px);
+  margin: 0 auto;
+  font-family: var(--adbox-font);
+  color: var(--adbox-text);
+  box-sizing: border-box;
+}
+
+:host([data-theme="dark"]) {
+  --adbox-bg: #151515;
+  --adbox-text: #eeeeee;
+  --adbox-border: #333333;
+  --adbox-link: #93c5fd;
+  --adbox-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --adbox-label: #9ca3af;
+  --adbox-bg-soft: #1b1b1b;
+}
+
+:host([data-theme="neutral"]) {
+  --adbox-bg: Canvas;
+  --adbox-text: CanvasText;
+  --adbox-border: color-mix(in srgb, CanvasText 18%, transparent);
+  --adbox-link: LinkText;
+  --adbox-shadow: none;
+  --adbox-label: color-mix(in srgb, CanvasText 60%, transparent);
+  --adbox-bg-soft: color-mix(in srgb, Canvas 96%, CanvasText 4%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :host([data-theme="auto"]) {
+    --adbox-bg: #151515;
+    --adbox-text: #eeeeee;
+    --adbox-border: #333333;
+    --adbox-link: #93c5fd;
+    --adbox-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --adbox-label: #9ca3af;
+    --adbox-bg-soft: #1b1b1b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+.adbox-card {
+  position: relative;
+  background: var(--adbox-bg);
+  color: var(--adbox-text);
+  border: 1px solid var(--adbox-border);
+  border-radius: var(--adbox-radius);
+  padding: var(--adbox-padding);
+  box-shadow: var(--adbox-shadow);
+  min-height: var(--adbox-min-height, 0px);
+  overflow: hidden;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.adbox-label {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--adbox-label);
+  margin-bottom: 0.35rem;
+}
+
+.adbox-content {
+  transition: opacity var(--adbox-transition-ms) ease,
+              transform var(--adbox-transition-ms) ease;
+  will-change: opacity, transform;
+}
+
+.adbox-content a {
+  color: var(--adbox-link);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.adbox-content h2,
+.adbox-content h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.adbox-content p {
+  margin: 0 0 0.6rem;
+}
+
+.adbox-content p:last-child { margin-bottom: 0; }
+.adbox-content em { font-style: italic; opacity: 0.85; }
+.adbox-content strong { font-weight: 600; }
+
+.adbox-content code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--adbox-bg-soft);
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+}
+
+/* Transitions */
+.adbox-card[data-transition="fade"] .adbox-content,
+.adbox-card[data-transition="flip"] .adbox-content,
+.adbox-card[data-transition="slide"] .adbox-content,
+.adbox-card[data-transition="pixel"] .adbox-content {
+  transition: opacity var(--adbox-transition-ms) ease,
+              transform var(--adbox-transition-ms) ease;
+}
+
+.adbox-card[data-transition="fade"] .adbox-content.is-out,
+.adbox-card[data-transition="pixel"] .adbox-content.is-out,
+.adbox-card[data-transition="slide"] .adbox-content.is-out {
+  opacity: 0;
+}
+
+.adbox-card[data-transition="flip"] .adbox-content.is-out {
+  opacity: 0;
+  transform: rotateY(90deg);
+}
+
+.adbox-card[data-transition="slide"] .adbox-content.is-out {
+  transform: translateY(8px);
+}
+
+/* Pixel-noise overlay for the "pixel" transition */
+.adbox-noise {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-image:
+    linear-gradient(45deg, rgba(0,0,0,0.16) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255,255,255,0.16) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0,0,0,0.16) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.16) 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 0 3px, 3px -3px, -3px 0;
+  transition: opacity calc(var(--adbox-transition-ms) / 2) ease;
+  mix-blend-mode: overlay;
+}
+
+:host([data-theme="dark"]) .adbox-noise {
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.10) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(0,0,0,0.20) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.10) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0,0,0,0.20) 75%);
+}
+
+.adbox-card[data-transition="pixel"] .adbox-noise.is-on {
+  opacity: 0.85;
+}
+
+.adbox-fallback {
+  font-size: 0.8rem;
+  color: var(--adbox-label);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host { --adbox-transition-ms: 1ms; }
+  .adbox-content { transition: none !important; }
+  .adbox-noise { transition: none !important; }
+}

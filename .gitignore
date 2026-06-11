@@ -1,0 +1,70 @@
+# ─── Dependencies ─────────────────────────────────────────────────
+node_modules/
+jspm_packages/
+
+# ─── Build artefacts ─────────────────────────────────────────────
+# `public/` is the output dir of scripts/build-manifest.mjs.
+# It's regenerated; don't check it in.
+public/
+*.tsbuildinfo
+
+# ─── Runtime data (bind-mounted into the container) ─────────────
+# `data/` holds orders, the admin session secret, and the admin
+# token. The secret must never be committed — if it leaks, every
+# existing session cookie is forgeable and an attacker can read
+# your admin token straight out of git history.
+data/
+# Keep the directory in the repo so a fresh clone has somewhere
+# for the volume mount to land. .gitkeep is the convention.
+!data/.gitkeep
+
+# ─── Local environment ───────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ─── Logs ────────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ─── Editor / OS junk ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.vs/
+
+# ─── Test / coverage output ──────────────────────────────────────
+coverage/
+.nyc_output/
+*.lcov
+
+# ─── Misc scratch from the previous AI agent ─────────────────────
+plan*.txt
+notes*.txt
+
+# ─── npm bookkeeping ─────────────────────────────────────────────
+.npm/
+.eslintcache
+.stylelintcache
+*.pid
+*.seed
+*.pid.lock
+
+# ─── Bun (not used by this project, but just in case) ────────────
+bun.lockb
+
+# ─── Docker / compose scratch ────────────────────────────────────
+# If you ever run `docker compose config > ...` or similar, ignore
+# the output.
+docker-compose.override.yml
+
+.agents/

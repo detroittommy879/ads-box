@@ -1,0 +1,33 @@
+# ads-box global settings
+# Read at request time by the server; values baked into the JSON the
+# embed widget fetches from /api/ads.
+
+[display]
+delay_seconds = 18
+transition = "pixel"          # fade | flip | slide | pixel | none
+transition_ms = 700
+max_width = "520px"
+min_height = "0px"
+theme = "auto"                # auto | light | dark | neutral
+shuffle_each_cycle = true
+avoid_repeat_between_cycles = true
+open_links_new_tab = true
+show_label = false
+label_text = "Ad"
+
+[cache]
+manifest_refresh_seconds = 300
+
+[monetization]
+# These flow into the preview store, but they are also surfaced in /api/settings
+# so the embed widget can show a "sponsored" tag if desired.
+free_tier_per_month = 0
+starter_per_month = 9
+pro_per_month = 29
+sponsor_per_month = 99
+
+[storefront]
+# Headline + tagline for the preview store site
+product_name = "ads-box"
+tagline = "An ethical rotating-ad network for AI tools, indie software, and the long tail of useful things on the internet."
+admin_email = "tom@wuu73.org"

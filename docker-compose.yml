@@ -1,0 +1,33 @@
+services:
+  ads-box:
+    build: .
+    image: ads-box:local
+    container_name: ads-box
+    restart: unless-stopped
+    ports:
+      - "${ADS_BOX_PORT:-3000}:3000"
+    environment:
+      # Base path if running behind a reverse-proxy subdirectory
+      # (e.g. /ads-system/). Must start and end with /.
+      # Leave as / when the container is served at the root.
+      - BASE_PATH=${ADS_BOX_BASE_PATH:-/ad-system/}
+      # Override the admin token if you want a stable, known value.
+      # Otherwise the server generates one on first start and prints
+      # it to the log.
+      - ADMIN_TOKEN=${ADS_BOX_ADMIN_TOKEN:-}
+      # Force the manifest cache TTL (seconds). Lower values mean
+      # embedded pages pick up new ads faster; higher values reduce
+      # load.
+      - MANIFEST_CACHE_TTL=${ADS_BOX_CACHE_TTL:-60}
+    volumes:
+      # Ad files. Mounted read-write so the admin UI can add, edit,
+      # and remove ads and the changes land on the host.
+      - ./ads:/app/ads
+      # Persistent data — orders, admin session secret, etc.
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:3000/api/ads > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
